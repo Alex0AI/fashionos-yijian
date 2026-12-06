@@ -4,7 +4,7 @@
 
 [![FashionOS · 衣见，本地智能衣橱](media/cover.webp)](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian)
 
-[打开魔搭展页](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian) · [观看 30 秒宣传片](https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4) · [工程实现与实测](ENGINEERING.md) · [竖版海报](media/poster-4x5.webp)
+[打开现场演示](https://oceanzhengyang-fashionos-yijian.ms.show/present.html) · [魔搭展页](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian) · [观看 30 秒宣传片](https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4) · [工程实现与实测](ENGINEERING.md) · [竖版海报](media/poster-4x5.webp)
 
 ## 出门前怎么用
 

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#141815" />
+    <meta name="theme-color" content="#f7f7f5" />
     <meta name="description" content="FashionOS · 衣见是运行在 RDK S100P 上的本地智能衣柜。浏览衣物录入、搭配和收藏场景，以及板端工程实测。" />
     <title>FashionOS · 衣见</title>
     <link rel="stylesheet" href="showcase.css" />
@@ -13,10 +13,7 @@
     <a class="skip-link" href="#main">跳到内容</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="#home" aria-label="FashionOS · 衣见首页">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>FashionOS <span class="brand-dot">·</span> <span class="brand-cn">衣见</span></span>
-        </a>
+        <a class="brand" href="#home" aria-label="FashionOS · 衣见首页">FashionOS <span class="brand-cn">衣见</span></a>
         <nav class="site-nav" aria-label="展览导航">
           <a href="#scenes">场景</a>
           <a href="#demo">演示</a>
@@ -24,37 +21,39 @@
           <a href="#engineering">工程</a>
           <a href="#hardware">硬件</a>
         </nav>
-        <a class="source-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="present.html">现场演示 <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">
-        <img class="hero-art" src="media/cover.webp" alt="" fetchpriority="high" />
         <div class="hero-inner shell">
           <div class="hero-content">
-            <span class="hero-rule" aria-hidden="true"></span>
-            <h1 id="hero-title">从衣橱里，<br />选今天。</h1>
-            <p>说出要去的场合，衣见从你的衣橱里搭一套。</p>
-            <a class="primary-action" href="#demo" id="watch-demo">
-              <span class="play-mark" aria-hidden="true"></span>
-              观看 30 秒演示
-            </a>
+            <h1 id="hero-title">FashionOS</h1>
+            <p class="hero-subtitle">衣见，你的本地穿搭助理</p>
+            <p>告诉衣见今天要去哪里，它从你已有的衣服里挑一套。</p>
+            <div class="hero-actions">
+              <a class="primary-action" href="present.html">进入现场演示 <span aria-hidden="true">↗</span></a>
+              <a class="film-action" href="#demo" id="watch-demo"><span class="play-mark" aria-hidden="true"></span>观看 30 秒短片</a>
+            </div>
           </div>
+          <figure class="hero-figure">
+            <img class="hero-art" src="media/hardware.webp" alt="衣见翻领外壳和顶部摄像头的 CAD 渲染" width="1480" height="990" fetchpriority="high" />
+            <figcaption>翻领外壳与双向转台 · CAD 渲染</figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="section scenes shell" id="scenes" aria-labelledby="scenes-title">
         <div class="section-heading scene-heading">
-          <h2 id="scenes-title">衣见怎么用</h2>
-          <p>点击查看各场景的示范界面。</p>
+          <h2 id="scenes-title">从一件衣服，到明天的一套</h2>
         </div>
         <div class="scene-list">
-          <article class="scene">
+          <article class="scene scene-featured">
             <img src="media/ui-recommendation.webp" alt="" loading="lazy" decoding="async" width="1600" height="900" />
             <div class="scene-copy">
-              <h3>明天见客户怎么搭</h3>
-              <p>在衣橱里选一件外套，问「明天见客户怎么穿？」衣见从你已录入、可穿的单品里选搭，说明搭配理由。</p>
+              <h3>明天见客户，穿什么？</h3>
+              <p>在衣橱里选一件外套。衣见按商务场合从可穿的单品中挑选，避开正在送洗的衣物。</p>
               <a href="#interface" class="detail-link" data-show-tab="recommendation">查看搭配建议 <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -193,18 +192,19 @@
             <div class="section-copy hardware-copy">
               <p class="eyebrow">板端实现</p>
               <h2 id="hardware-title">把衣橱留在本地</h2>
-              <p>衣见在 RDK S100P 上看图、听普通话并读出建议。手机和电脑通过浏览器查看衣橱与搭配。</p>
+              <p>衣见在 RDK S100P 上接入 USB 取景、普通话识别和语音播报。衣物照片和搭配存在本地，手机和电脑可用浏览器查看。</p>
             </div>
             <dl class="spec-list">
               <div><dt>计算平台</dt><dd>地瓜机器人 RDK S100P</dd></div>
-              <div><dt>相机与识别</dt><dd>得力 MM101S · Gemma4-E2B</dd></div>
+              <div><dt>相机与取景</dt><dd>得力 MM101S · 640 × 480 网页预览已实测</dd></div>
+              <div><dt>手动转台</dt><dd>0° 柜前 / 180° 柜内 · CAD 定位设计</dd></div>
               <div><dt>衣物档案</dt><dd>本地 SQLite 与衣物照片</dd></div>
             </dl>
           </div>
           <div class="hardware-details">
             <figure class="hardware-figure">
-              <img src="media/hardware.webp" alt="衣见翻领外壳及上方摄像头的 CAD 设计全貌" loading="lazy" decoding="async" width="1480" height="990" />
-              <figcaption>衣见翻领外壳 · CAD 设计</figcaption>
+              <img class="hardware-split" src="media/hardware-exploded.webp" alt="衣见的摄像头转台、翻领外壳与底座分解 CAD" loading="lazy" decoding="async" width="1072" height="1336" />
+              <figcaption>摄像头转台、翻领外壳与底座 · CAD 分解</figcaption>
             </figure>
             <figure class="hardware-figure">
               <img src="media/hardware-detail.webp" alt="衣见外壳侧面的翻领线条和散热开孔" loading="lazy" decoding="async" width="1600" height="960" />
@@ -217,10 +217,7 @@
 
     <footer class="site-footer">
       <div class="footer-inner shell">
-        <a class="brand" href="#home" aria-label="回到 FashionOS · 衣见首页">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>FashionOS <span class="brand-dot">·</span> <span class="brand-cn">衣见</span></span>
-        </a>
+        <a class="brand" href="#home" aria-label="回到 FashionOS · 衣见首页">FashionOS <span class="brand-cn">衣见</span></a>
         <div class="footer-links">
           <a class="source-link" href="https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian" target="_blank" rel="noopener noreferrer">魔搭创空间 <span aria-hidden="true">↗</span></a>
           <a class="source-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>

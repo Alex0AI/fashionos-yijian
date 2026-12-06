@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f6" />
+    <title>FashionOS · 衣见现场演示</title>
+    <link rel="stylesheet" href="present.css" />
+    <script src="present.js" defer></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <a class="control-link" href="index.html"><span aria-hidden="true">←</span> 返回展页</a>
+      <p class="toolbar-brand">FashionOS <span>／</span> 衣见</p>
+      <button type="button" class="control-link fullscreen-button" id="fullscreen-toggle" aria-keyshortcuts="F">全屏 <kbd>F</kbd></button>
+    </header>
+
+    <main class="stage-area" aria-label="衣见现场演示">
+      <div class="stage" id="stage">
+        <section class="slide slide-product" data-title="产品" aria-labelledby="product-title">
+          <h1 class="product-wordmark" id="product-title">FashionOS</h1>
+          <div class="split product-layout">
+            <div class="product-copy">
+              <p class="product-label">衣见 · 本地智能衣橱</p>
+              <p class="product-line">说出要去的场合，<br />从自己的衣橱选一套。</p>
+              <p class="hardware-id">RDK S100P · 板端运行</p>
+            </div>
+            <figure class="slide-figure product-figure">
+              <img src="media/hardware.webp" alt="衣见翻领外壳与顶部摄像头的 CAD 渲染" width="1480" height="990" />
+              <figcaption>衣见设备 · 外壳 CAD</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide slide-scenario" data-title="现场操作" aria-labelledby="scenario-title" hidden>
+          <h2 class="slide-title" id="scenario-title">明天见客户，穿什么？</h2>
+          <div class="split scenario-layout">
+            <figure class="slide-figure scenario-figure">
+              <img src="media/ui-recommendation.webp" alt="衣见按见客户的场合给出穿搭建议，推荐项关联示范衣橱中的衣物" width="1600" height="900" />
+              <figcaption>实际应用截图 · 示范衣橱</figcaption>
+            </figure>
+            <ol class="steps">
+              <li><strong>从衣橱选一件</strong><span>打开已录入的衣橱，选一件外套作起点。</span></li>
+              <li><strong>说出场合</strong><span>问「明天见客户，穿什么？」衣见会从可穿单品里挑选。</span></li>
+              <li><strong>把整套存下来</strong><span>给搭配起名，也可以标记计划穿着日期。</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="slide slide-video" data-title="操作录屏" aria-labelledby="video-title" hidden>
+          <div class="video-layout">
+            <div class="video-copy">
+              <p class="small-label">实际应用录屏</p>
+              <h2 class="slide-title" id="video-title">30 秒<br class="desktop-break" />看衣见</h2>
+              <p class="slide-note">从示范衣橱选搭，到保存一套组合。</p>
+              <button type="button" class="primary-button" id="play-film" aria-controls="present-video"><span aria-hidden="true" id="film-mark">▶</span> <span id="film-button-label">播放录屏</span></button>
+            </div>
+            <figure class="slide-figure video-figure">
+              <video id="present-video" controls preload="metadata" playsinline poster="media/ui-home.webp" aria-label="衣见三十秒应用录屏" width="1600" height="900">
+                <source src="https://oceanzhengyang-fashionos-yijian.ms.show/media/fashionos-yijian-30s.mp4" type="video/mp4" />
+                <a href="https://oceanzhengyang-fashionos-yijian.ms.show/media/fashionos-yijian-30s.mp4">打开 30 秒录屏</a>
+              </video>
+              <figcaption>影片使用示范衣橱记录。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide slide-build" data-title="工程实现" aria-labelledby="build-title" hidden>
+          <div class="split build-layout">
+            <div class="build-copy">
+              <h2 class="slide-title" id="build-title">衣见怎么做</h2>
+              <dl class="build-list">
+                <div><dt>板端语音</dt><dd>MM101S 收音，sherpa-onnx 唤醒与转写，小雅在板端合成播报。</dd></div>
+                <div><dt>衣橱与搭配</dt><dd>React、FastAPI 与 SQLite，推荐关联已录入的单品。</dd></div>
+                <div><dt>板端视觉</dt><dd>在 BPU 上验证 Gemma4-E2B 视觉编码器。</dd></div>
+                <div><dt>部署与回归</dt><dd>ARM64 离线部署、USB 断点续传、开机启动，20 项自动化测试。</dd></div>
+              </dl>
+            </div>
+            <figure class="slide-figure cad-figure">
+              <img src="media/hardware-exploded.webp" alt="衣见 CAD 爆炸图，显示摄像头、转台、翻领外壳、板卡和底座" width="1072" height="1336" />
+              <figcaption><strong>3 件 CAD</strong> <span>底座、翻领外壳、摄像头转台</span><span class="cad-positions">设计定位 · 0° 柜前取景 / 180° 柜内取景</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="slide slide-proof" data-title="实测与开源" aria-labelledby="proof-title" hidden>
+          <div class="proof-heading">
+            <h2 class="slide-title" id="proof-title">S100P 板端实测</h2>
+            <p class="small-label">当前组合 · sherpa-onnx 与小雅</p>
+          </div>
+          <div class="metrics">
+            <div><p><strong>2.15</strong> 秒</p><span>首个播放请求的 p50</span><small>从收音端点计，p95 4.41 秒</small></div>
+            <div><p><strong>20/20</strong></p><span>生成有效语音的轮次</span><small>合成普通话输入，24 kHz 静音采集</small></div>
+            <div><p><strong>10/10</strong></p><span>唤醒正样本命中</span><small>合成语音，3 条近音负样本均未命中</small></div>
+          </div>
+          <div class="experiment">
+            <h3>板端对照实验</h3>
+            <div>
+              <p><strong>PicoClaw</strong> · 在板端隔离衣橱完成只读查询与搭配工具调用。</p>
+              <p><strong>MiniCPM-o 4.5</strong> · CPU 跑通一次照片加普通话问答，冷启动至首个完整 WAV 为 92.24 秒。</p>
+            </div>
+          </div>
+          <div class="proof-links">
+            <button type="button" class="primary-button" id="open-evidence">查看工程证据 <span aria-hidden="true">↗</span></button>
+            <a class="text-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">开源代码 <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="pagination" aria-label="演示翻页">
+      <button type="button" class="turn-button" id="previous-slide" aria-keyshortcuts="ArrowLeft" disabled><span aria-hidden="true">←</span> 上一幕</button>
+      <div class="page-indicator" aria-live="polite" aria-atomic="true">
+        <span id="page-count">1 / 5</span><span id="page-title">产品</span>
+      </div>
+      <button type="button" class="turn-button" id="next-slide" aria-keyshortcuts="ArrowRight">下一幕 <span aria-hidden="true">→</span></button>
+    </nav>
+    <p class="visually-hidden" id="presentation-status" role="status"></p>
+
+    <dialog id="evidence" aria-labelledby="evidence-title">
+      <div class="dialog-heading">
+        <h2 id="evidence-title">工程证据</h2>
+        <form method="dialog"><button class="control-link" type="submit">关闭</button></form>
+      </div>
+      <dl class="evidence-list">
+        <div><dt>语音</dt><dd>板端 20 条合成普通话均得到有效 WAV。计时止于首段播放请求。测试以静音接收音频，板端 ALSA 播放另有实机检查。</dd></div>
+        <div><dt>唤醒</dt><dd>两条合成唤醒语各测试五次，10 次命中。三条近音语句均未触发，连续两轮追问完成。</dd></div>
+        <div><dt>视觉</dt><dd>Gemma4-E2B 视觉编码器在单 BPU 核上处理 12 帧合成输入，均值 2.54 秒/帧。</dd></div>
+        <div><dt>结构</dt><dd>按原厂板卡 CAD 校核通道、安装与转台行程。三件 STEP 重导后两两相交体积为 0 mm³。</dd></div>
+        <div><dt>工具对照</dt><dd>PicoClaw 在隔离衣橱里完成了只读工具往返。精确衣物查询出现过编号误写。</dd></div>
+      </dl>
+      <div class="proof-links">
+        <a class="text-link" href="ENGINEERING.md" download>下载工程记录 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/ENGINEERING.md" target="_blank" rel="noopener noreferrer">在线工程记录 <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </body>
+</html>
