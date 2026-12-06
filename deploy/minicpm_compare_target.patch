@@ -1,0 +1,14 @@
+--- a/tools/omni/CMakeLists.txt
++++ b/tools/omni/CMakeLists.txt
+@@ -118,6 +118,11 @@
+ target_link_libraries  (${TARGET_SINGLE_TEST_OMNI} PRIVATE llama-common omni Threads::Threads)
+ target_compile_features(${TARGET_SINGLE_TEST_OMNI} PRIVATE cxx_std_17)
+ 
++# Yijian validation driver.
++add_executable(llama-omni-yijian-compare test/yijian_compare.cpp)
++target_link_libraries(llama-omni-yijian-compare PRIVATE llama-common omni Threads::Threads)
++target_compile_features(llama-omni-yijian-compare PRIVATE cxx_std_17)
++
+ # VoxCPM2 MiniCPMLM wrapper (shared with omni and test)
+ add_library(voxcpm2_llm STATIC
+     voxcpm2/voxcpm2_llm.cpp

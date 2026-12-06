@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141815" />
+    <meta name="description" content="FashionOS · 衣见是运行在 RDK S100P 上的本地智能衣柜。观看搭配流程录屏，浏览界面与外壳设计。" />
+    <title>FashionOS · 衣见</title>
+    <link rel="stylesheet" href="showcase.css" />
+    <script src="showcase.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="FashionOS · 衣见首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>FashionOS <span class="brand-dot">·</span> <span class="brand-cn">衣见</span></span>
+        </a>
+        <nav class="site-nav" aria-label="展览导航">
+          <a href="#demo">演示</a>
+          <a href="#interface">界面</a>
+          <a href="#hardware">硬件</a>
+        </nav>
+        <a class="source-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <img class="hero-art" src="media/cover.webp" alt="" fetchpriority="high" />
+        <div class="hero-inner shell">
+          <div class="hero-content">
+            <span class="hero-rule" aria-hidden="true"></span>
+            <h1 id="hero-title">从衣橱里，<br />选今天。</h1>
+            <p>说出要去的场合，衣见从你的衣橱里搭一套。</p>
+            <a class="primary-action" href="#demo" id="watch-demo">
+              <span class="play-mark" aria-hidden="true"></span>
+              观看 30 秒演示
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section demo shell" id="demo" aria-labelledby="demo-title">
+        <div class="section-copy demo-copy">
+          <p class="eyebrow">搭配流程</p>
+          <h2 id="demo-title">从提问<br class="desktop-break" />到收藏</h2>
+          <p>拿起一件衣服，问它适不适合见客户。衣见结合可见的衣物属性与衣橱记录给出建议，搭配可以留到下次再穿。</p>
+        </div>
+        <figure class="film">
+          <video id="demo-video" controls playsinline preload="metadata" poster="media/ui-home.webp" aria-label="衣见搭配流程录屏" aria-describedby="film-caption" width="1600" height="900">
+            <source src="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4" type="video/mp4" />
+            <a href="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4">打开衣见演示视频</a>
+          </video>
+          <figcaption id="film-caption"><span>应用流程录屏 · 示范衣橱</span><a href="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4">打开视频 <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+      </section>
+
+      <section class="section interface shell" id="interface" aria-labelledby="interface-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">应用界面</p>
+            <h2 id="interface-title">打开衣见</h2>
+          </div>
+          <p>浏览真实应用截图。界面中的衣物与搭配来自示范衣橱。</p>
+        </div>
+
+        <div class="interface-layout" data-gallery>
+          <div class="gallery-tabs" role="tablist" aria-label="衣见界面截图">
+            <button type="button" role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home">首页</button>
+            <button type="button" role="tab" id="tab-wardrobe" aria-selected="false" aria-controls="panel-wardrobe" tabindex="-1">衣橱</button>
+            <button type="button" role="tab" id="tab-recommendation" aria-selected="false" aria-controls="panel-recommendation" tabindex="-1">搭配建议</button>
+            <button type="button" role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved" tabindex="-1">已收藏</button>
+          </div>
+
+          <figure class="gallery-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+            <img src="media/ui-home.webp" alt="衣见应用首页，包含相机取景入口和提问输入框" loading="lazy" decoding="async" width="1600" height="900" />
+            <figcaption><span>首页</span><span>开始取景、上传衣物照片，或用文字发问。</span></figcaption>
+          </figure>
+          <figure class="gallery-panel" id="panel-wardrobe" role="tabpanel" aria-labelledby="tab-wardrobe" tabindex="0" hidden>
+            <img src="media/ui-wardrobe.webp" alt="衣橱界面以照片卡片显示示范衣物" loading="lazy" decoding="async" width="1600" height="900" />
+            <figcaption><span>衣橱</span><span>查看衣物照片与属性，确认后录入自己的衣橱。</span></figcaption>
+          </figure>
+          <figure class="gallery-panel" id="panel-recommendation" role="tabpanel" aria-labelledby="tab-recommendation" tabindex="0" hidden>
+            <img src="media/ui-recommendation.webp" alt="搭配建议界面列出适合场合的衣物与中文建议" loading="lazy" decoding="async" width="1600" height="900" />
+            <figcaption><span>搭配建议</span><span>结合衣物、衣橱与场合，列出可以搭配的单品。</span></figcaption>
+          </figure>
+          <figure class="gallery-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" tabindex="0" hidden>
+            <img src="media/ui-saved.webp" alt="保存搭配界面展示已收藏的穿搭组合" loading="lazy" decoding="async" width="1600" height="900" />
+            <figcaption><span>已收藏</span><span>保留搭配与使用场合，下次可以直接翻看。</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hardware" id="hardware" aria-labelledby="hardware-title">
+        <div class="section shell hardware-inner">
+          <div class="hardware-heading">
+            <div class="section-copy hardware-copy">
+              <p class="eyebrow">板端实现</p>
+              <h2 id="hardware-title">把衣橱留在本地</h2>
+              <p>衣见在 RDK S100P 上看图、听普通话并读出建议。手机和电脑通过浏览器查看衣橱与搭配。</p>
+            </div>
+            <dl class="spec-list">
+              <div><dt>计算平台</dt><dd>地瓜机器人 RDK S100P</dd></div>
+              <div><dt>相机与识别</dt><dd>得力 MM101S · Gemma4-E2B</dd></div>
+              <div><dt>衣物档案</dt><dd>本地 SQLite 与衣物照片</dd></div>
+            </dl>
+          </div>
+          <div class="hardware-details">
+            <figure class="hardware-figure">
+              <img src="media/hardware.webp" alt="衣见翻领外壳及上方摄像头的 CAD 设计全貌" loading="lazy" decoding="async" width="1480" height="990" />
+              <figcaption>衣见翻领外壳 · CAD 设计</figcaption>
+            </figure>
+            <figure class="hardware-figure">
+              <img src="media/hardware-detail.webp" alt="衣见外壳侧面的翻领线条和散热开孔" loading="lazy" decoding="async" width="1600" height="960" />
+              <figcaption>翻领轮廓与散热开孔 · CAD 细节</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner shell">
+        <a class="brand" href="#home" aria-label="回到 FashionOS · 衣见首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>FashionOS <span class="brand-dot">·</span> <span class="brand-cn">衣见</span></span>
+        </a>
+        <div class="footer-links">
+          <a class="source-link" href="https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian" target="_blank" rel="noopener noreferrer">魔搭创空间 <span aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">GitHub 源码 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
