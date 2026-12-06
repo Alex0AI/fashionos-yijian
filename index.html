@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#141815" />
-    <meta name="description" content="FashionOS · 衣见是运行在 RDK S100P 上的本地智能衣柜。观看搭配流程录屏，浏览界面与外壳设计。" />
+    <meta name="description" content="FashionOS · 衣见是运行在 RDK S100P 上的本地智能衣柜。浏览衣物录入、搭配和收藏场景，以及板端工程实测。" />
     <title>FashionOS · 衣见</title>
     <link rel="stylesheet" href="showcase.css" />
     <script src="showcase.js" defer></script>
@@ -18,8 +18,10 @@
           <span>FashionOS <span class="brand-dot">·</span> <span class="brand-cn">衣见</span></span>
         </a>
         <nav class="site-nav" aria-label="展览导航">
+          <a href="#scenes">场景</a>
           <a href="#demo">演示</a>
           <a href="#interface">界面</a>
+          <a href="#engineering">工程</a>
           <a href="#hardware">硬件</a>
         </nav>
         <a class="source-link" href="https://github.com/yangwinnietang/fashionos-yijian" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
@@ -42,18 +44,51 @@
         </div>
       </section>
 
-      <section class="section demo shell" id="demo" aria-labelledby="demo-title">
+      <section class="section scenes shell" id="scenes" aria-labelledby="scenes-title">
+        <div class="section-heading scene-heading">
+          <h2 id="scenes-title">衣见怎么用</h2>
+          <p>点击查看各场景的示范界面。</p>
+        </div>
+        <div class="scene-list">
+          <article class="scene">
+            <img src="media/ui-recommendation.webp" alt="" loading="lazy" decoding="async" width="1600" height="900" />
+            <div class="scene-copy">
+              <h3>明天见客户怎么搭</h3>
+              <p>在衣橱里选一件外套，问「明天见客户怎么穿？」衣见从你已录入、可穿的单品里选搭，说明搭配理由。</p>
+              <a href="#interface" class="detail-link" data-show-tab="recommendation">查看搭配建议 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="scene">
+            <img src="media/ui-wardrobe.webp" alt="" loading="lazy" decoding="async" width="1600" height="900" />
+            <div class="scene-copy">
+              <h3>拍下新衣，放进衣橱</h3>
+              <p>用 USB 摄像头拍照，或上传手机里的衣物照片。核对类别、颜色等属性后，再把衣物存入衣橱。</p>
+              <a href="#interface" class="detail-link" data-show-tab="wardrobe">查看衣橱界面 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="scene">
+            <img src="media/ui-saved.webp" alt="" loading="lazy" decoding="async" width="1600" height="900" />
+            <div class="scene-copy">
+              <h3>收藏搭配，下次照着穿</h3>
+              <p>给满意的搭配起个名字，还能指定下次穿的日期。出门前，到「已保存」找回。</p>
+              <a href="#interface" class="detail-link" data-show-tab="saved">查看已保存搭配 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section demo shell section-rule" id="demo" aria-labelledby="demo-title">
         <div class="section-copy demo-copy">
           <p class="eyebrow">搭配流程</p>
           <h2 id="demo-title">从提问<br class="desktop-break" />到收藏</h2>
-          <p>拿起一件衣服，问它适不适合见客户。衣见结合可见的衣物属性与衣橱记录给出建议，搭配可以留到下次再穿。</p>
+          <p>从示范衣橱选一件外套，问明天见客户怎么搭。衣见按场合和已有单品给出建议，把整套搭配存到「已保存」。</p>
         </div>
         <figure class="film">
           <video id="demo-video" controls playsinline preload="metadata" poster="media/ui-home.webp" aria-label="衣见搭配流程录屏" aria-describedby="film-caption" width="1600" height="900">
-            <source src="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4" type="video/mp4" />
-            <a href="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4">打开衣见演示视频</a>
+            <source src="https://oceanzhengyang-fashionos-yijian.ms.show/media/fashionos-yijian-30s.mp4" type="video/mp4" />
+            <a href="https://oceanzhengyang-fashionos-yijian.ms.show/media/fashionos-yijian-30s.mp4">打开衣见演示视频</a>
           </video>
-          <figcaption id="film-caption"><span>应用流程录屏 · 示范衣橱</span><a href="https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4">打开视频 <span aria-hidden="true">↗</span></a></figcaption>
+          <figcaption id="film-caption"><span>应用流程录屏 · 示范衣橱</span><a href="https://oceanzhengyang-fashionos-yijian.ms.show/media/fashionos-yijian-30s.mp4">打开视频 <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
       </section>
 
@@ -71,7 +106,7 @@
             <button type="button" role="tab" id="tab-home" aria-selected="true" aria-controls="panel-home">首页</button>
             <button type="button" role="tab" id="tab-wardrobe" aria-selected="false" aria-controls="panel-wardrobe" tabindex="-1">衣橱</button>
             <button type="button" role="tab" id="tab-recommendation" aria-selected="false" aria-controls="panel-recommendation" tabindex="-1">搭配建议</button>
-            <button type="button" role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved" tabindex="-1">已收藏</button>
+            <button type="button" role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved" tabindex="-1">已保存</button>
           </div>
 
           <figure class="gallery-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
@@ -88,8 +123,67 @@
           </figure>
           <figure class="gallery-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" tabindex="0" hidden>
             <img src="media/ui-saved.webp" alt="保存搭配界面展示已收藏的穿搭组合" loading="lazy" decoding="async" width="1600" height="900" />
-            <figcaption><span>已收藏</span><span>保留搭配与使用场合，下次可以直接翻看。</span></figcaption>
+            <figcaption><span>已保存</span><span>为搭配命名，也可标记计划穿着日期。</span></figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="section engineering shell section-rule" id="engineering" aria-labelledby="engineering-title">
+        <div class="section-heading">
+          <h2 id="engineering-title">工程实现与验证</h2>
+          <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/ENGINEERING.md" target="_blank" rel="noopener noreferrer">查看完整工程记录 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="work-list">
+          <article class="work-item">
+            <h3>端侧语音</h3>
+            <div class="work-description">
+              <p>「衣见衣见」唤醒后开始录音。sherpa-onnx 转写普通话，小雅在板端合成语音并交给扬声器播报。</p>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/yijian/device.py" target="_blank" rel="noopener noreferrer">语音设备源码 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="work-result">
+              <p class="work-stat"><strong>2.15 秒</strong> <span>p50</span></p>
+              <p>收音端点至播放请求，p95 4.41 秒。20 条合成普通话均生成有效 24 kHz 音频，静音采集。</p>
+            </div>
+          </article>
+          <article class="work-item">
+            <h3>BPU 视觉</h3>
+            <div class="work-description">
+              <p>得力 MM101S 提供取景和单帧采集。板端加载 Gemma4-E2B 的 344.8 MB HBM 视觉编码器。</p>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/deploy/smoke.py" target="_blank" rel="noopener noreferrer">板端测试脚本 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="work-result">
+              <p class="work-stat"><strong>2.54 秒/帧</strong> <span>编码均值</span></p>
+              <p>单 BPU 核、12 个合成输入，测试范围为视觉编码器。</p>
+            </div>
+          </article>
+          <article class="work-item">
+            <h3>应用与数据</h3>
+            <div class="work-description">
+              <p>FastAPI 提供请求和设备接口，React 支持电脑与手机。SQLite 保存衣物与搭配，推荐卡片关联衣橱中的单品 ID。</p>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/yijian/app.py" target="_blank" rel="noopener noreferrer">后端接口 <span aria-hidden="true">↗</span></a>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/tree/main/web/src" target="_blank" rel="noopener noreferrer">网页源码 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="work-item">
+            <h3>外壳与装配</h3>
+            <div class="work-description">
+              <p>底座、翻领外壳、转台共三件。对照原厂板卡 CAD 校核安装、接口和转台行程，三件 STEP 重导后两两相交体积为 0 mm³。</p>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/tree/main/hardware/collar" target="_blank" rel="noopener noreferrer">CAD 与打印文件 <span aria-hidden="true">↗</span></a>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/blob/main/ENGINEERING.md#外壳设计与打印准备" target="_blank" rel="noopener noreferrer">结构校核 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="work-item">
+            <h3>部署与回归</h3>
+            <div class="work-description">
+              <p>编写板端预检、离线部署、USB 分块续传和开机启动脚本。用自动化测试覆盖衣橱与语音流程、工具接口及模型基准。</p>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/tree/main/deploy" target="_blank" rel="noopener noreferrer">部署脚本 <span aria-hidden="true">↗</span></a>
+              <a class="detail-link" href="https://github.com/yangwinnietang/fashionos-yijian/tree/main/tests" target="_blank" rel="noopener noreferrer">回归测试 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="work-result">
+              <p class="work-stat"><strong>20 项</strong> <span>自动化测试</span></p>
+              <p>11 项衣橱与语音流程、4 项工具接口、5 项模型基准。</p>
+            </div>
+          </article>
         </div>
       </section>
 

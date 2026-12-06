@@ -1,29 +1,46 @@
 # FashionOS · 衣见
 
-**从衣橱里，选今天。**
-
-衣见是一套运行在地瓜机器人 RDK S100P 上的本地智能衣橱。选一件自己的衣服，告诉衣见今天要去哪里。衣见从衣橱里挑选可穿单品，用普通话给出建议，并把喜欢的整套搭配留在收藏里。
+衣见是一套面向地瓜机器人 RDK S100P 的本地智能衣橱。出门前点选一件自己的衣服，告诉衣见要去的场合，它会从衣橱里挑选可穿单品，用普通话给出建议。满意的组合可以保存，下次直接翻看。
 
 [![FashionOS · 衣见，本地智能衣橱](media/cover.webp)](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian)
 
-[打开魔搭创空间](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian) · [观看 30 秒宣传片](https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4) · [竖版海报](media/poster-4x5.webp)
+[打开魔搭展页](https://modelscope.cn/studios/OceanZhengYang/fashionos-yijian) · [观看 30 秒宣传片](https://github.com/yangwinnietang/fashionos-yijian/releases/download/v0.1.0/fashionos-yijian-30s.mp4) · [工程实现与实测](ENGINEERING.md) · [竖版海报](media/poster-4x5.webp)
 
-## 从录入到保存
+## 出门前怎么用
 
-1. **录入衣物**。取景或上传照片，确认名称、类别、颜色和状态。
-2. **问一套搭配**。说「衣见衣见，明天见客户穿什么？」条件取自场合和衣物，搭配卡链接回 SQLite 中的单品。
-3. **保存常用组合**。把整套搭配存进收藏，下次出门前直接打开。
+| 场景 | 衣见怎么帮忙 |
+| --- | --- |
+| 明天见客户 | 在衣橱里选中一件外套，说「明天见客户，这件外套怎么搭？」衣见按商务场合选同一衣橱里可穿的衣物，搭配卡能打开对应单品。 |
+| 早上准备通勤 | 问「今天上班穿什么？」也可以接着说「换条裤子」。有备选时，衣见沿用这次搭配并换一条可穿的裤子。送洗单品会被排除。 |
+| 换季整理衣橱 | 取景或上传照片，确认名称、类别、颜色和状态后入库。把常穿组合保存为一套搭配，下次进收藏直接找。 |
 
 | 衣橱 | 搭配建议 | 已保存 |
 | --- | --- | --- |
 | ![衣橱页面](media/ui-wardrobe.webp) | ![按场合从衣橱中挑选](media/ui-recommendation.webp) | ![已保存的搭配](media/ui-saved.webp) |
 
-## 板端架构
+宣传片和上方截图来自电脑上实际运行的界面、API 和独立示范衣橱。外壳画面来自原创 CAD 渲染。魔搭展页可浏览同一套界面、短片与硬件设计。[制作与素材来源](media/production.md)
 
-- **语音**使用 sherpa-onnx 做唤醒和中文识别，使用小雅在板端合成语音。
-- **对话与搭配**可接入 llama.cpp 上的 Qwen2.5-0.5B-Instruct，应用负责根据场合和真实衣物选取搭配。
-- **取景与视觉**使用 USB 摄像头，配置 RDK 的 Gemma4-E2B 服务后可提取图像中可见的类别、颜色等属性。
-- **硬件**提供翻领外壳、底座、转台的 STEP、STL 和建模脚本。[硬件设计](hardware/collar/README.md)
+## 产品设计
+
+相机待机时保留摄影封面，打开取景后才显示实时画面。衣物录入保留确认步骤，名称、状态和可见属性可在网页修改。搭配结果既能听，也可在手机或电脑上回看和保存。[网页源代码](web/src/App.tsx) · [衣橱源代码](web/src/Wardrobe.tsx)
+
+硬件由底座、翻领外壳和转台三件组成。可下载一份 STEP 装配和三份打印 STL，也可用建模脚本重新生成。[硬件设计与下载](hardware/collar/README.md)
+
+![底座、翻领外壳与转台的 CAD 分解渲染](media/hardware-exploded.webp)
+
+## 做了哪些工程
+
+| 交付 | 可复查入口 |
+| --- | --- |
+| 三个网页入口覆盖提问、衣橱和收藏，后端用 SQLite 持久化衣物状态、实际单品 ID 和搭配。 | [网页入口](web/src/App.tsx) · [存储](yijian/wardrobe.py) · [搭配逻辑](yijian/styling.py) |
+| USB 相机接入，sherpa-onnx 唤醒和中文识别，小雅语音合成，本地 Qwen2.5 短对话，以及 RDK 安装、离线传输和开机启动。 | [一轮交互](yijian/turns.py) · [设备适配](yijian/device.py) · [板端部署](deploy/README.md) |
+| 20 项自动化测试，覆盖 11 项衣橱与语音业务、4 项只读工具测试和 5 项基准工具测试。 | [衣橱与语音](tests/test_wardrobe.py) · [工具试验](tests/test_picoclaw_tools.py) · [基准校验](tests/test_minicpm_compare.py) |
+
+## 实机验证到哪里
+
+- **S100P** 验证了 USB 相机取景、普通话识别、语音生成和扬声器播放。20 条合成普通话输入均得到有效的 24 kHz 音频。静音采集时，从音频输入端点到首段播放请求的 p50 为 2.15 秒、p95 为 4.41 秒。
+- **Gemma4-E2B** 完成了视觉编码器在 BPU 上的独立加载和单核探针。完整图文服务和识别准确率等待验证。
+- **对照试验**涵盖 MiniCPM-o 4.5 板端 CPU 图音推理、PicoClaw 只读工具调用。实验入口、实际结果与限制见工程记录。[工程实现与实测](ENGINEERING.md)
 
 ## 电脑上启动
 

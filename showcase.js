@@ -45,6 +45,16 @@ if (gallery) {
     });
   });
 
+  for (const link of document.querySelectorAll("[data-show-tab]")) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const index = tabs.findIndex((tab) => tab.id === `tab-${link.dataset.showTab}`);
+      if (index === -1) return;
+      selectTab(index);
+      requestAnimationFrame(() => tabs[index].focus({ preventScroll: true }));
+    });
+  }
+
   updateOrientation();
   mobile.addEventListener("change", updateOrientation);
 }
