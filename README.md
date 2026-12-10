@@ -1,4 +1,6 @@
-# FashionOS · 衣见
+# AIROBOT · 衣见
+
+> **AIROBOT 本地 AI 穿搭助手**：基于 [FashionOS · 衣见](https://github.com/yangwinnietang/fashionos-yijian) 的品牌定制分支，聚焦 AIROBOT 智能衣橱与自然语言穿搭体验。保留上游作者署名、MIT 许可证与第三方声明。原版截图、视频及魔搭演示链接展示上游能力，尚非 AIROBOT 部署。
 
 衣见是一套面向地瓜机器人 RDK S100P 的本地智能衣橱。出门前点选一件自己的衣服，告诉衣见要去的场合，它会从衣橱里挑选可穿单品，用普通话给出建议。满意的组合可以保存，下次直接翻看。
 
