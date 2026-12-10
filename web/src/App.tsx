@@ -174,11 +174,11 @@ function Answer({ turn, saved, onSave, onReplay, onMatch, speakerReady, acting }
 const examplePrompt = '这件衣服适合明天见客户吗？'
 
 function Brand() {
-  return <a href="#home" className="brand" aria-label="衣见首页">
+  return <a href="#home" className="brand" aria-label="AIROBOT · 衣见首页">
     <svg className="brand-mark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 12V9.5a2 2 0 1 0-2-2M12 12 3.5 17a.9.9 0 0 0 .45 1.7h16.1a.9.9 0 0 0 .45-1.7L12 12Z" />
     </svg>
-    <span className="brand-name">衣见</span>
+    <span className="brand-name">AIROBOT · 衣见</span>
   </a>
 }
 
